@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  background-color: lightblue;
+}
+
+.bp-wizard__content--finish {
+    padding: 80px 60px;
+}
+
+.bp-finish {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.bp-finish__animation {
+  margin-bottom: 48px;
+}
+.bp-finish__title {
+  font-size: 40px;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 16px;
+}
+.bp-finish__description {
+  font-size: 16px;
+  color: #6B7280;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+.bp-rocket {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+  animation: rocketFloat 4s ease-in-out infinite;
+}
+.bp-rocket__body {
+  position: relative;
+  z-index: 2;
+  animation: rocketTilt 3s ease-in-out infinite;
+}
+.bp-rocket__orbit {
+  position: absolute;
+  border: 2px dashed #E5E7EB;
+  border-radius: 50%;
+  opacity: 0.3;
+}
+.bp-rocket__orbit--1 {
+  width: 200px;
+  height: 200px;
+  top: 50px;
+  left: 50px;
+  animation: rotate 20s linear infinite;
+}
+.bp-rocket__orbit--2 {
+  width: 250px;
+  height: 250px;
+  top: 25px;
+  left: 25px;
+  animation: rotate 30s linear infinite reverse;
+}
+.bp-rocket__orbit--3 {
+  width: 300px;
+  height: 300px;
+  top: 0;
+  left: 0;
+  animation: rotate 40s linear infinite;
+}
+.bp-rocket__icon {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  color: #7C3AED;
+}
+.bp-rocket__icon--credit {
+  top: 20px;
+  right: 40px;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+.bp-rocket__icon--user {
+  bottom: 40px;
+  left: 30px;
+  animation: iconFloat 3s ease-in-out infinite 1.5s;
+}
+
+@keyframes rocketFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+@keyframes rocketTilt {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes iconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+                    
+</style>
+</head>
+<body>
+
+  <div class="bp-wizard__content bp-wizard__content--finish">
+    <div class="bp-finish">
+        <div class="bp-finish__animation">
+            <div class="bp-rocket">
+                <div class="bp-rocket__body">
+                    <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+                        <!-- Rocket Body -->
+                        <path d="M60 20C60 20 45 35 45 60V85C45 90 50 95 60 95C70 95 75 90 75 85V60C75 35 60 20 60 20Z" fill="#7C3AED"/>
+                        <!-- Window -->
+                        <circle cx="60" cy="50" r="8" fill="#E0E7FF"/>
+                        <!-- Left Fin -->
+                        <path d="M45 70L35 85C35 85 40 87 45 85V70Z" fill="#F97316"/>
+                        <!-- Right Fin -->
+                        <path d="M75 70L85 85C85 85 80 87 75 85V70Z" fill="#F97316"/>
+                        <!-- Flame -->
+                        <ellipse cx="60" cy="95" rx="10" ry="5" fill="#FCD34D"/>
+                    </svg>
+                </div>
+                <div class="bp-rocket__orbit bp-rocket__orbit--1"></div>
+                <div class="bp-rocket__orbit bp-rocket__orbit--2"></div>
+                <div class="bp-rocket__orbit bp-rocket__orbit--3"></div>
+                <div class="bp-rocket__icon bp-rocket__icon--credit">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+                        <path d="M2 10H22" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="bp-rocket__icon bp-rocket__icon--user">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                        <path d="M6 20C6 16.6863 8.68629 14 12 14C15.3137 14 18 16.6863 18 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <h1 class="bp-finish__title">Congratulations!</h1>
+        <p class="bp-finish__description">
+            You are all set to collect and manage payments using the Better Payment plugin. Best wishes.
+        </p>
+
+        <button class="bp-btn bp-btn--primary bp-btn--large">
+            Finish
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+  </div>
+
+</body>
+</html>
